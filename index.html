@@ -310,6 +310,16 @@ function toast(msg) {
 }
 const qrUrl = (data, size) => `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&margin=6&data=${encodeURIComponent(data)}`;
 
+// ======================================================================
+//  เลือกโหมด: หน้าแรก / ครู (?host) / นักเรียน (?room=XXXXXX)
+// ======================================================================
+const params = new URLSearchParams(location.search);
+if (typeof Peer === 'undefined') {
+  document.body.innerHTML = '<div style="padding:30px;font-size:20px">⚠️ โหลดระบบเชื่อมต่อไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วรีเฟรชหน้าอีกครั้ง</div>';
+} else if (params.has('host')) startHost();
+else if (params.get('room')) startPlayer(params.get('room').trim().toUpperCase());
+else showHome();
+
 function showHome() {
   $('home').classList.remove('hidden');
   $('homeHost').onclick = () => { location.href = location.pathname + '?host'; };
@@ -975,13 +985,6 @@ function draw(t) {
   ctx.font = '18px sans-serif'; ctx.fillText(tm.emoji, me.x, me.y + 1);
   ctx.font = 'bold 14px Kanit, sans-serif'; label('▼ ' + me.name, me.x, me.y - 30, tm.color);
 }
-  ctx.font = 'bold 14px Kanit, sans-serif'; label('▼ ' + me.name, me.x, me.y - 30, tm.color);
-}
-
-// ===== เลือกโหมด ... =====
-const params = new URLSearchParams(location.search);
-...
-else showHome();
 </script>
 </body>
 </html>
