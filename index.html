@@ -334,7 +334,9 @@ let lastHostState = null;
 function startHost() {
   document.body.className = 'host';
   $('hostView').classList.remove('hidden');
-  let code = localStorage.getItem('hostRoom');
+  let code = (params.get('host') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (code.length >= 4) localStorage.setItem('hostRoom', code);
+  else code = localStorage.getItem('hostRoom');
   if (!code) { code = genCode(); localStorage.setItem('hostRoom', code); }
   H.code = code;
   hostLoad();
